@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruff Holiday's</title>
+<meta name="theme-color" content="#B3121F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ruff Holiday's">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --red:#C8102E; --red-dk:#8E0B20; --green:#1F6B3A; --green-dk:#134626; --gold:#C9962B;
+    --cream:#FBF6EE; --card:#FFFFFF; --ink:#23201C; --muted:#6F675E; --line:#E6DDD0;
+    --idea:#FFF6D6; --idea-line:#EBD58A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+  /* Header */
+  header.top{background:linear-gradient(180deg,var(--red) 0%,var(--red-dk) 100%);color:#fff;
+    padding:calc(10px + env(safe-area-inset-top)) 0 12px;position:sticky;top:0;z-index:20;
+    box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  header.top .wrap{display:flex;align-items:center;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:#fff}
+  .brand img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%;
+    border:2px solid #fff;flex:none}
+  .brand h1{margin:0;font-size:21px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-family:Georgia,"Times New Roman",serif}
+  .yearsel{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
+    padding:6px 10px;font-weight:700}
+  .yearsel option{color:#000}
+  .sync{font-size:12px;padding:3px 8px;min-width:26px;text-align:center;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap}
+  .sync.warn{background:#FFD35A;color:#4A3600}
+  .sync.demo{background:#fff;color:var(--red-dk)}
+
+  .view{display:none;padding:16px 0 30px}
+  .view.on{display:block}
+
+  /* Home */
+  .grand{text-align:center;margin:6px 0 18px}
+  .grand .lbl{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:700}
+  .grand .amt{font-size:clamp(46px,13vw,72px);font-weight:900;color:var(--red);line-height:1.05;letter-spacing:-1px}
+  .grand .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pbtn{position:relative;background:var(--card);border:2px solid var(--green);border-radius:16px;
+    padding:16px 12px 14px;text-align:center;box-shadow:0 2px 0 var(--green-dk);min-height:108px;
+    display:flex;flex-direction:column;justify-content:center;gap:4px;width:100%}
+  .pbtn:active{transform:translateY(2px);box-shadow:none}
+  .pbtn .nm{font-size:22px;font-weight:800;color:var(--green-dk);word-break:break-word}
+  .pbtn .tt{font-size:20px;font-weight:800;color:var(--red)}
+  .pbtn .ct{font-size:13px;color:var(--muted)}
+  .pbtn.add{border-style:dashed;border-color:#A89C8B;box-shadow:none;color:var(--muted);font-size:18px;font-weight:700;background:transparent}
+  .people.editing .pbtn:not(.add){border-color:var(--gold);box-shadow:0 2px 0 #8a6618}
+  .pedit{display:none;gap:6px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+  .mini:disabled{opacity:.35}
+  .people.editing .pedit{display:flex}
+  .people.editing .pbtn:not(.add){cursor:default}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+  .mini.danger{border-color:#E9A3AC;color:var(--red-dk);background:#FFF1F2}
+  .mini.move{padding:6px 16px}
+  .pedit .mini{padding:6px 10px;font-size:13px}
+  .homebar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+  .btn{border:none;border-radius:999px;padding:11px 18px;font-weight:800;font-size:15px;background:var(--green);color:#fff}
+  .btn.ghost{background:#fff;color:var(--green-dk);border:2px solid var(--green)}
+  .btn.red{background:var(--red)}
+  .btn.gray{background:#E9E3DA;color:var(--ink)}
+  .btn:disabled{opacity:.5}
+  a.btn{text-decoration:none;display:inline-block}
+
+  /* Person page */
+  .back{background:none;border:none;color:var(--green-dk);font-weight:800;font-size:16px;padding:4px 0;margin-bottom:6px}
+  .phead{text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px 16px;margin-bottom:14px}
+  .phead h2{margin:0;font-size:34px;color:var(--green-dk);font-family:Georgia,"Times New Roman",serif;word-break:break-word}
+  .phead .yr{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .stats{display:flex;justify-content:center;gap:22px;margin-top:8px;flex-wrap:wrap;align-items:flex-end}
+  .stat .v{font-size:30px;font-weight:900;line-height:1.1}
+  .stat .v.money{color:var(--red);font-size:38px}
+  .stat .k{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+  .ideasum{margin-top:6px;color:#7A6413;font-size:14px}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .chips{display:flex;background:#EEE7DC;border-radius:999px;padding:3px}
+  .chip{border:none;background:transparent;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;color:var(--muted)}
+  .chip.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .tools .sp{flex:1}
+
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .row{display:grid;grid-template-columns:50px 1fr 94px 38px;align-items:center;border-top:1px solid var(--line);min-height:48px}
+  .row.hd{border-top:none;background:#F4EEE4;min-height:34px;font-size:12px;font-weight:800;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.8px}
+  .row.hd > div{padding:0 8px}
+  .row.hd .c-idea,.row.hd .c-price{text-align:center}
+  .row.idea{background:var(--idea)}
+  .row.idea .item{font-style:italic}
+  .row .c-idea{display:flex;justify-content:center;align-items:center;height:100%;border-right:1px solid var(--line)}
+  .row .c-idea label{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted);gap:1px}
+  .row input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);margin:0}
+  .row input.item,.row input.price{border:none;background:transparent;width:100%;height:48px;padding:0 10px;font-size:16px;outline:none}
+  .row input.price{text-align:right;border-left:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:700}
+  .row input:focus{background:#EEF6F0;box-shadow:inset 0 0 0 2px var(--green)}
+  .row .del{border:none;background:none;font-size:18px;color:#B4A89A;height:48px;width:40px}
+  .row .del:hover{color:var(--red)}
+  .row.new input.item::placeholder{color:#A0968A}
+  .row.new{background:#FCFAF6}
+  .row.foot{background:#F4EEE4;font-weight:800;min-height:42px}
+  .row.foot > div{padding:0 10px}
+  .row.foot .ftot{text-align:right;color:var(--red);font-variant-numeric:tabular-nums}
+  .empty{padding:18px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+  .hint{font-size:13px;color:var(--muted);margin:8px 2px 0}
+
+  /* Delete confirm */
+  .confirm{background:#fff;border:2px solid #E9A3AC;border-radius:18px;padding:22px 18px;text-align:center;margin-top:10px}
+  .confirm .big{font-size:56px;line-height:1}
+  .confirm h2{margin:8px 0 6px;color:var(--red-dk);font-size:28px;word-break:break-word}
+  .confirm p{color:var(--muted);margin:6px 0}
+  .confirm .actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .confirm input{width:100%;max-width:280px;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font-size:17px;text-align:center}
+
+  /* PIN */
+  .pin{max-width:360px;margin:30px auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .pin img{width:120px;height:120px;object-fit:contain}
+  .pin input{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font-size:22px;text-align:center;letter-spacing:4px;margin:10px 0}
+  .err{color:var(--red);font-weight:700;min-height:20px}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.on{display:flex}
+  .modal .box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:360px}
+  .modal h3{margin:0 0 10px;color:var(--green-dk)}
+  .modal input{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font-size:18px}
+  .modal .row2{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+
+  /* Toast */
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
+    background:#2B2723;color:#fff;border-radius:999px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;
+    transition:transform .25s;z-index:60;max-width:92vw;font-size:15px}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+  .toast button{background:#FFD35A;border:none;border-radius:999px;padding:6px 12px;font-weight:800;color:#3B2B00}
+  .toast button:empty{display:none}
+
+  footer{text-align:center;padding:16px 0 26px;color:var(--muted);font-size:13px}
+  footer img{width:84px;height:84px;border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%;border:3px solid var(--red);display:block;margin:0 auto 6px}
+  .demo-note{background:#FFF4D1;border:1px solid #EBD58A;color:#5A4500;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+
+  @media (min-width:620px){ .people{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:360px){ .row{grid-template-columns:44px 1fr 88px 34px} .pbtn .nm{font-size:19px} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/" aria-label="Home">
+      <img src="icons/santa-transparent.png" alt="">
+      <h1>Ruff Holiday's</h1>
+    </a>
+    <select class="yearsel" id="yearSel" aria-label="Christmas year"></select>
+    <span class="sync" id="sync">…</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section class="view" id="vHome">
+    <div class="demo-note" id="demoNote" hidden>
+      <b>Demo mode:</b> entries are saved on this device only. Once the Google Sheet back end is hooked up
+      (see README), everyone using the link shares the same lists.
+    </div>
+    <div class="grand">
+      <div class="lbl" id="grandLbl">Christmas total</div>
+      <div class="amt" id="grandAmt">$0.00</div>
+      <div class="sub" id="grandSub"></div>
+    </div>
+    <div class="people" id="people"></div>
+    <div class="homebar">
+      <button class="btn ghost" id="editBtn">✏️ Edit people</button>
+      <a class="btn ghost" id="sheetLink" target="_blank" rel="noopener" hidden>📄 Open spreadsheet</a>
+    </div>
+  </section>
+
+  <!-- PERSON -->
+  <section class="view" id="vPerson">
+    <button class="back" onclick="go('#/')">‹ All people</button>
+    <div class="phead">
+      <div class="yr" id="pYear"></div>
+      <h2 id="pName"></h2>
+      <div class="stats">
+        <div class="stat"><div class="v" id="pCount">0</div><div class="k">Gifts bought</div></div>
+        <div class="stat"><div class="v money" id="pTotal">$0.00</div><div class="k">Total spent</div></div>
+      </div>
+      <div class="ideasum" id="pIdeas"></div>
+    </div>
+    <div class="tools">
+      <div class="chips" role="tablist">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="bought">Bought</button>
+        <button class="chip" data-f="ideas">💡 Ideas</button>
+      </div>
+      <div class="sp"></div>
+      <button class="mini" id="shareBtn">Share list</button>
+    </div>
+    <div class="sheet" id="sheet"></div>
+    <p class="hint">Check <b>Idea</b> for things you're thinking about but haven't bought. Ideas don't count toward the gift count or total. Uncheck it once it's bought.</p>
+  </section>
+
+  <!-- DELETE CONFIRM -->
+  <section class="view" id="vDelete">
+    <button class="back" onclick="history.back()">‹ Cancel</button>
+    <div class="confirm">
+      <div class="big">🗑️</div>
+      <h2 id="dTitle"></h2>
+      <p id="dInfo"></p>
+      <p><b>This can't be undone.</b></p>
+      <p style="margin-top:14px">Type <b id="dName"></b> to confirm:</p>
+      <input id="dInput" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="actions">
+        <button class="btn red" id="dYes" disabled></button>
+        <button class="btn gray" onclick="history.back()">No, keep them</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIN -->
+  <section class="view" id="vPin">
+    <div class="pin">
+      <img src="icons/santa-transparent.png" alt="">
+      <h2 style="margin:6px 0 0">Ho ho… who goes there?</h2>
+      <p style="color:var(--muted);margin:6px 0 0">Enter the family PIN to see the lists.</p>
+      <input id="pinIn" type="password" inputmode="numeric" autocomplete="off">
+      <div class="err" id="pinErr"></div>
+      <button class="btn" id="pinGo" style="width:100%">Open</button>
+    </div>
+  </section>
+
+  <footer>
+    <img src="icons/santa-transparent.png" alt="">
+    Code: © Corey J Ruff
+  </footer>
+</main>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="mTitle"></h3>
+    <input id="mInput" maxlength="40" autocomplete="off">
+    <div class="row2">
+      <button class="btn gray" id="mCancel">Cancel</button>
+      <button class="btn" id="mOk">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn"></button></div>
+
+<script>
+/* ===================================================================
+   Ruff Holiday's — Christmas gift tracker
+   Front end: GitHub Pages.  Back end: Google Apps Script + Sheet.
+   Code: © Corey J Ruff
+   =================================================================== */
+
+// Paste your Apps Script /exec link here (keep the quotes).
+// Left as-is, the app runs in demo mode and saves on this device only.
+const API_URL = 'https://script.google.com/macros/s/AKfycbwdddBuQmMumzsF_GLsfWxWSMZ1tyv9MxvA5Zp62c6l7gwduz1pAYmydsHZQA5u-Fsu/exec';
+
+const DEMO = !/^https?:\/\//.test(API_URL);
+const DEFAULT_PEOPLE = ['Alex', 'Jack', 'Mom M', 'Mom R', 'Dad M', 'Dad R'];
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('rh_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('rh_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+let data = LS.get('cache', null) || { people: [], gifts: [], sheetUrl: '' };
+let queue = LS.get('queue', []);
+let pin = LS.get('pin', '');
+let year = LS.get('year', defaultYear());
+let filter = 'all';
+let editing = false;
+let currentPerson = null;
+let syncState = 'idle';
+let flushing = false;
+let inFlight = null;
+let loadedOnce = false;
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const money = n => (Number(n) || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function defaultYear() { const d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); }
+function parsePrice(s) {
+  const n = parseFloat(String(s == null ? '' : s).replace(/[^0-9.\-]/g, ''));
+  return isFinite(n) ? Math.round(n * 100) / 100 : 0;
+}
+function priceText(n) { return n ? (Number(n)).toFixed(2) : ''; }
+
+/* ---------------- Totals ---------------- */
+function giftsFor(pid, yr = year) { return data.gifts.filter(g => g.personId === pid && Number(g.year) === Number(yr)); }
+function statsFor(list) {
+  const bought = list.filter(g => !g.idea);
+  const ideas = list.filter(g => g.idea);
+  return {
+    count: bought.length,
+    total: bought.reduce((s, g) => s + (Number(g.price) || 0), 0),
+    ideaCount: ideas.length,
+    ideaTotal: ideas.reduce((s, g) => s + (Number(g.price) || 0), 0)
+  };
+}
+function sortedPeople() { return data.people.slice().sort((a, b) => (a.order || 0) - (b.order || 0)); }
+
+/* ---------------- Back end ---------------- */
+async function api(action, payload = {}) {
+  const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action, pin }, payload)) });
+  const out = await res.json();
+  if (!out.ok) { const e = new Error(out.error || 'Server error'); e.code = out.error; throw e; }
+  return out;
+}
+
+function saveLocal() { LS.set('cache', data); LS.set('queue', queue); }
+
+// Every change goes into a queue so nothing is lost if the phone is offline.
+function enqueue(op) {
+  // Collapse repeat saves of the same row, but never touch the one already on its way to Google.
+  if (op.action === 'saveGift') queue = queue.filter(q => q === inFlight || !(q.action === 'saveGift' && q.gift.id === op.gift.id));
+  queue.push(op);
+  saveLocal();
+  if (!DEMO) flush();
+}
+
+async function flush() {
+  if (DEMO || flushing) return;
+  flushing = true;
+  setSync('saving');
+  try {
+    while (queue.length) {
+      const op = inFlight = queue[0];
+      await api(op.action, op);
+      const i = queue.indexOf(op); if (i >= 0) queue.splice(i, 1);
+      inFlight = null;
+      saveLocal();
+    }
+    setSync('ok');
+  } catch (e) {
+    if (e.code === 'pin') { showPin(); }
+    else setSync('offline');
+  } finally { flushing = false; inFlight = null; }
+}
+
+async function refresh(force) {
+  if (DEMO) return;
+  if (queue.length) { await flush(); if (queue.length) return; }
+  const typing = document.activeElement && document.activeElement.tagName === 'INPUT';
+  try {
+    const out = await api('load');
+    data = { people: out.people, gifts: out.gifts, sheetUrl: out.sheetUrl || '' };
+    saveLocal();
+    loadedOnce = true;
+    setSync('ok');
+    if (!typing || force) render();
+    else updateStatsOnly();
+  } catch (e) {
+    if (e.code === 'pin') showPin();
+    else setSync('offline');
+  }
+}
+
+function setSync(s) {
+  syncState = s;
+  const el = $('#sync');
+  el.className = 'sync';
+  if (DEMO) { el.textContent = 'Demo'; el.classList.add('demo'); return; }
+  el.title = '';
+  if (s === 'saving') { el.textContent = '…'; el.title = 'Saving'; }
+  else if (s === 'ok') { el.textContent = '✓'; el.title = 'Saved and synced'; }
+  else if (s === 'offline') { el.textContent = '⚠︎ ' + (queue.length || ''); el.title = 'Offline: changes will sync when back online'; el.classList.add('warn'); }
+  else el.textContent = '…';
+}
+
+/* ---------------- Demo mode seed ---------------- */
+function seedDemo() {
+  if (data.people.length) return;
+  data.people = DEFAULT_PEOPLE.map((n, i) => ({ id: uid('p'), name: n, order: i + 1 }));
+  saveLocal();
+}
+
+/* ---------------- Routing ---------------- */
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
+window.addEventListener('hashchange', route);
+
+function show(id) { $$('.view').forEach(v => v.classList.toggle('on', v.id === id)); window.scrollTo(0, 0); }
+
+function route() {
+  if ($('#vPin').classList.contains('on') && !DEMO && !loadedOnce && pin === '') return;
+  const h = location.hash || '#/';
+  let m;
+  if ((m = h.match(/^#\/p\/(.+)$/))) {
+    const p = data.people.find(x => x.id === decodeURIComponent(m[1]));
+    if (!p) return go('#/');
+    currentPerson = p.id; filter = 'all'; renderPerson(); show('vPerson');
+  } else if ((m = h.match(/^#\/delete\/(.+)$/))) {
+    const p = data.people.find(x => x.id === decodeURIComponent(m[1]));
+    if (!p) return go('#/');
+    renderDelete(p); show('vDelete');
+  } else {
+    currentPerson = null; renderHome(); show('vHome');
+  }
+}
+function render() {
+  const h = location.hash || '#/';
+  if (h.startsWith('#/p/')) { const p = data.people.find(x => x.id === currentPerson); if (!p) return go('#/'); renderPerson(); }
+  else if (h.startsWith('#/delete/')) route();
+  else renderHome();
+  renderYears();
+}
+
+/* ---------------- Year picker ---------------- */
+function renderYears() {
+  const ys = new Set(data.gifts.map(g => Number(g.year)).filter(Boolean));
+  const now = new Date().getFullYear();
+  ys.add(now); ys.add(now + 1); ys.add(Number(year));
+  const sel = $('#yearSel');
+  sel.innerHTML = Array.from(ys).sort((a, b) => b - a).map(y => `<option value="${y}" ${y == year ? 'selected' : ''}>${y}</option>`).join('');
+}
+$('#yearSel').addEventListener('change', e => { year = Number(e.target.value); LS.set('year', year); render(); });
+
+/* ---------------- Home ---------------- */
+function renderHome() {
+  $('#demoNote').hidden = !DEMO;
+  const people = sortedPeople();
+  let grand = 0, cnt = 0, ideas = 0;
+  const tiles = people.map((p, i) => {
+    const s = statsFor(giftsFor(p.id));
+    grand += s.total; cnt += s.count; ideas += s.ideaCount;
+    return `<div class="pbtn" data-id="${esc(p.id)}" role="button" tabindex="0">
+      <div class="nm">${esc(p.name)}</div>
+      <div class="tt">${money(s.total)}</div>
+      <div class="ct">${s.count} gift${s.count === 1 ? '' : 's'}${s.ideaCount ? ' · ' + s.ideaCount + ' idea' + (s.ideaCount === 1 ? '' : 's') : ''}</div>
+      <div class="pedit">
+        <button class="mini" data-act="rename">Rename</button>
+        <button class="mini danger" data-act="delete">Delete</button>
+      </div>
+      <div class="pedit">
+        <button class="mini move" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Move earlier">◀</button>
+        <button class="mini move" data-act="down" ${i === people.length - 1 ? 'disabled' : ''} aria-label="Move later">▶</button>
+      </div>
+    </div>`;
+  }).join('');
+  $('#people').innerHTML = tiles + `<button class="pbtn add" id="addPerson">＋ Add person</button>`;
+  $('#people').classList.toggle('editing', editing);
+  $('#editBtn').textContent = editing ? '✓ Done editing' : '✏️ Edit people';
+  $('#grandLbl').textContent = 'Christmas ' + year + ' total';
+  $('#grandAmt').textContent = money(grand);
+  $('#grandSub').textContent = `${cnt} gift${cnt === 1 ? '' : 's'} bought for ${people.length} ${people.length === 1 ? 'person' : 'people'}` + (ideas ? ` · ${ideas} idea${ideas === 1 ? '' : 's'} on the list` : '');
+  const sl = $('#sheetLink'); sl.hidden = !data.sheetUrl; if (data.sheetUrl) sl.href = data.sheetUrl;
+}
+
+$('#people').addEventListener('click', e => {
+  if (e.target.closest('#addPerson')) return addPerson();
+  const tile = e.target.closest('.pbtn'); if (!tile) return;
+  const id = tile.dataset.id;
+  const act = e.target.closest('[data-act]');
+  if (act) {
+    e.stopPropagation();
+    const a = act.dataset.act;
+    if (a === 'delete') go('#/delete/' + encodeURIComponent(id));
+    else if (a === 'rename') renamePerson(id);
+    else movePerson(id, a === 'up' ? -1 : 1);
+    return;
+  }
+  if (!editing) go('#/p/' + encodeURIComponent(id));
+});
+$('#people').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('pbtn') && !editing && e.target.dataset.id) go('#/p/' + encodeURIComponent(e.target.dataset.id)); });
+$('#editBtn').addEventListener('click', () => { editing = !editing; renderHome(); });
+
+function ask(title, value, okText) {
+  return new Promise(resolve => {
+    $('#mTitle').textContent = title; $('#mInput').value = value || ''; $('#mOk').textContent = okText || 'Save';
+    $('#modal').classList.add('on'); setTimeout(() => $('#mInput').focus(), 50);
+    const done = v => { $('#modal').classList.remove('on'); $('#mOk').onclick = $('#mCancel').onclick = $('#mInput').onkeydown = null; resolve(v); };
+    $('#mOk').onclick = () => done($('#mInput').value.trim());
+    $('#mCancel').onclick = () => done(null);
+    $('#mInput').onkeydown = e => { if (e.key === 'Enter') done($('#mInput').value.trim()); if (e.key === 'Escape') done(null); };
+  });
+}
+async function addPerson() {
+  const name = await ask('Add a person', '', 'Add');
+  if (!name) return;
+  const order = Math.max(0, ...data.people.map(p => p.order || 0)) + 1;
+  const p = { id: uid('p'), name, order };
+  data.people.push(p); saveLocal(); renderHome();
+  enqueue({ action: 'savePerson', person: p });
+}
+async function renamePerson(id) {
+  const p = data.people.find(x => x.id === id); if (!p) return;
+  const name = await ask('Rename ' + p.name, p.name);
+  if (!name || name === p.name) return;
+  p.name = name; saveLocal(); renderHome();
+  enqueue({ action: 'savePerson', person: p });
+}
+function movePerson(id, dir) {
+  const list = sortedPeople(); const i = list.findIndex(p => p.id === id); const j = i + dir;
+  if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  list.forEach((p, k) => p.order = k + 1);
+  saveLocal(); renderHome();
+  enqueue({ action: 'reorder', ids: list.map(p => p.id) });
+}
+
+/* ---------------- Delete (second screen) ---------------- */
+function renderDelete(p) {
+  const all = data.gifts.filter(g => g.personId === p.id);
+  const s = statsFor(all);
+  $('#dTitle').textContent = 'Delete ' + p.name + '?';
+  $('#dInfo').textContent = all.length
+    ? `This removes ${p.name}'s button and all ${all.length} entr${all.length === 1 ? 'y' : 'ies'} for every year: ${s.count} gift${s.count === 1 ? '' : 's'} (${money(s.total)}) and ${s.ideaCount} idea${s.ideaCount === 1 ? '' : 's'}.`
+    : `This removes ${p.name}'s button. There are no gifts or ideas entered for ${p.name}.`;
+  $('#dName').textContent = p.name;
+  const inp = $('#dInput'), yes = $('#dYes');
+  inp.value = ''; yes.disabled = true; yes.textContent = 'Yes, delete ' + p.name;
+  inp.oninput = () => { yes.disabled = inp.value.trim().toLowerCase() !== p.name.trim().toLowerCase(); };
+  yes.onclick = () => {
+    data.people = data.people.filter(x => x.id !== p.id);
+    data.gifts = data.gifts.filter(g => g.personId !== p.id);
+    saveLocal();
+    enqueue({ action: 'deletePerson', id: p.id });
+    editing = false;
+    toast(p.name + ' deleted');
+    location.replace('#/');
+  };
+}
+
+/* ---------------- Person page ---------------- */
+function updateStatsOnly() {
+  if (!currentPerson) { if (!location.hash.startsWith('#/delete/')) renderHome(); return; }
+  const p = data.people.find(x => x.id === currentPerson); if (!p) return;
+  const s = statsFor(giftsFor(p.id));
+  $('#pName').textContent = p.name;
+  $('#pYear').textContent = 'Christmas ' + year;
+  $('#pCount').textContent = s.count;
+  $('#pTotal').textContent = money(s.total);
+  $('#pIdeas').textContent = s.ideaCount ? `💡 ${s.ideaCount} idea${s.ideaCount === 1 ? '' : 's'} not yet bought${s.ideaTotal ? ' (' + money(s.ideaTotal) + ' if bought)' : ''}` : '';
+  const ft = $('#footTotal');
+  if (ft) {
+    const shown = visibleGifts();
+    const sum = shown.reduce((t, g) => t + (Number(g.price) || 0), 0);
+    ft.textContent = money(sum);
+    $('#footLbl').textContent = filter === 'ideas' ? `${shown.length} idea${shown.length === 1 ? '' : 's'} (not counted)` : filter === 'bought' ? `${shown.length} bought` : `${s.count} bought`;
+    if (filter === 'all') ft.textContent = money(s.total);
+  }
+}
+function visibleGifts() {
+  const list = giftsFor(currentPerson);
+  if (filter === 'ideas') return list.filter(g => g.idea);
+  if (filter === 'bought') return list.filter(g => !g.idea);
+  return list;
+}
+function rowHtml(g) {
+  return `<div class="row${g.idea ? ' idea' : ''}" data-id="${esc(g.id)}">
+    <div class="c-idea"><label><input type="checkbox" class="ideaBox" ${g.idea ? 'checked' : ''} aria-label="Idea">idea</label></div>
+    <input class="item" value="${esc(g.item)}" placeholder="Gift" enterkeyhint="next">
+    <input class="price" value="${esc(priceText(g.price))}" inputmode="decimal" placeholder="0.00" enterkeyhint="next">
+    <button class="del" aria-label="Delete row">✕</button>
+  </div>`;
+}
+function newRowHtml() {
+  return `<div class="row new">
+    <div class="c-idea"><label><input type="checkbox" class="ideaBox" ${filter === 'ideas' ? 'checked' : ''} aria-label="Idea">idea</label></div>
+    <input class="item" placeholder="＋ Add a gift or idea…" enterkeyhint="next">
+    <input class="price" inputmode="decimal" placeholder="0.00" enterkeyhint="done">
+    <span></span>
+  </div>`;
+}
+function renderPerson() {
+  const p = data.people.find(x => x.id === currentPerson); if (!p) return;
+  $$('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === filter));
+  const shown = visibleGifts();
+  let html = `<div class="row hd"><div class="c-idea">Idea</div><div>Item</div><div class="c-price">Price</div><div></div></div>`;
+  html += shown.map(rowHtml).join('');
+  if (!shown.length && filter !== 'all') html += `<div class="empty">${filter === 'ideas' ? 'No ideas yet.' : 'Nothing bought yet.'}</div>`;
+  html += newRowHtml();
+  html += `<div class="row foot"><div></div><div id="footLbl"></div><div class="ftot" id="footTotal"></div><div></div></div>`;
+  $('#sheet').innerHTML = html;
+  updateStatsOnly();
+}
+
+$$('.chip').forEach(c => c.addEventListener('click', () => { filter = c.dataset.f; renderPerson(); }));
+
+// Turn the blank "new" row into a real entry once something is typed.
+function commitNewRow(row) {
+  const item = row.querySelector('.item').value.trim();
+  const priceRaw = row.querySelector('.price').value.trim();
+  if (!item && !priceRaw) return null;
+  const g = { id: uid('g'), personId: currentPerson, year: Number(year), item, price: parsePrice(priceRaw),
+    idea: row.querySelector('.ideaBox').checked, created: Date.now() };
+  data.gifts.push(g);
+  row.classList.remove('new'); row.dataset.id = g.id;
+  row.classList.toggle('idea', g.idea);
+  row.querySelector('.item').placeholder = 'Gift';
+  row.lastElementChild.outerHTML = `<button class="del" aria-label="Delete row">✕</button>`;
+  row.insertAdjacentHTML('afterend', newRowHtml());
+  saveLocal();
+  enqueue({ action: 'saveGift', gift: g });
+  updateStatsOnly();
+  return g;
+}
+function updateFromRow(row) {
+  const g = data.gifts.find(x => x.id === row.dataset.id); if (!g) return;
+  const item = row.querySelector('.item').value.trim();
+  const price = parsePrice(row.querySelector('.price').value);
+  const idea = row.querySelector('.ideaBox').checked;
+  if (g.item === item && Number(g.price) === price && !!g.idea === idea) return;
+  g.item = item; g.price = price; g.idea = idea;
+  row.classList.toggle('idea', idea);
+  saveLocal();
+  enqueue({ action: 'saveGift', gift: g });
+  updateStatsOnly();
+}
+
+const sheet = $('#sheet');
+sheet.addEventListener('change', e => {
+  const row = e.target.closest('.row'); if (!row || row.classList.contains('hd')) return;
+  if (e.target.classList.contains('price') && e.target.value.trim()) e.target.value = priceText(parsePrice(e.target.value)) || '0.00';
+  if (row.classList.contains('new')) {
+    if (e.target.classList.contains('ideaBox')) return; // wait for the item
+    commitNewRow(row);
+  } else {
+    updateFromRow(row);
+    // If the filter hides this row now (e.g. idea unchecked while viewing Ideas), let it fade out.
+    if (e.target.classList.contains('ideaBox') && filter !== 'all') setTimeout(renderPerson, 600);
+  }
+});
+sheet.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || e.target.type === 'checkbox') return;
+  e.preventDefault();
+  const row = e.target.closest('.row');
+  if (e.target.classList.contains('item')) { row.querySelector('.price').focus(); return; }
+  // From price: commit and move to the next row's item box.
+  e.target.blur();
+  const next = (row.nextElementSibling && row.nextElementSibling.querySelector('.item')) || sheet.querySelector('.row.new .item');
+  setTimeout(() => {
+    const target = row.classList.contains('new') ? sheet.querySelector('.row.new .item') : next;
+    if (target) target.focus();
+  }, 30);
+});
+sheet.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('price')) setTimeout(() => e.target.select(), 0); });
+sheet.addEventListener('click', e => {
+  const del = e.target.closest('.del'); if (!del) return;
+  const row = del.closest('.row'); const g = data.gifts.find(x => x.id === row.dataset.id); if (!g) return;
+  data.gifts = data.gifts.filter(x => x.id !== g.id);
+  row.remove(); saveLocal();
+  enqueue({ action: 'deleteGift', id: g.id });
+  updateStatsOnly();
+  toast(`Deleted "${g.item || 'row'}"`, 'Undo', () => {
+    data.gifts.push(g); saveLocal(); enqueue({ action: 'saveGift', gift: g }); renderPerson();
+  });
+});
+
+$('#shareBtn').addEventListener('click', async () => {
+  const p = data.people.find(x => x.id === currentPerson); if (!p) return;
+  const list = giftsFor(p.id); const s = statsFor(list);
+  const line = g => `• ${g.item || '(no name)'}${g.price ? ' — ' + money(g.price) : ''}`;
+  let txt = `${p.name} — Christmas ${year}\nBought: ${s.count} gift${s.count === 1 ? '' : 's'}, ${money(s.total)}\n`;
+  const b = list.filter(g => !g.idea), i = list.filter(g => g.idea);
+  if (b.length) txt += '\n' + b.map(line).join('\n') + '\n';
+  if (i.length) txt += `\nIdeas (not bought yet):\n` + i.map(line).join('\n') + '\n';
+  try {
+    if (navigator.share) await navigator.share({ title: p.name + "'s Christmas list", text: txt });
+    else { await navigator.clipboard.writeText(txt); toast('List copied — paste it anywhere'); }
+  } catch (e) { /* share cancelled */ }
+});
+
+/* ---------------- PIN ---------------- */
+function showPin() {
+  setSync('idle'); $('#sync').textContent = '🔒';
+  show('vPin'); $('#pinErr').textContent = pin ? 'That PIN didn\'t work.' : '';
+  setTimeout(() => $('#pinIn').focus(), 50);
+}
+async function tryPin() {
+  pin = $('#pinIn').value.trim(); LS.set('pin', pin);
+  $('#pinErr').textContent = ''; $('#pinGo').disabled = true;
+  try {
+    const out = await api('load');
+    data = { people: out.people, gifts: out.gifts, sheetUrl: out.sheetUrl || '' };
+    loadedOnce = true; saveLocal(); setSync('ok'); $('#pinIn').value = '';
+    route(); renderYears(); flush();
+  } catch (e) {
+    $('#pinErr').textContent = e.code === 'pin' ? 'That PIN didn\'t work.' : 'Couldn\'t reach Google. Try again.';
+  } finally { $('#pinGo').disabled = false; }
+}
+$('#pinGo').addEventListener('click', tryPin);
+$('#pinIn').addEventListener('keydown', e => { if (e.key === 'Enter') tryPin(); });
+
+/* ---------------- Toast ---------------- */
+let toastTimer;
+function toast(msg, btn, fn) {
+  $('#toastMsg').textContent = msg; const b = $('#toastBtn'); b.textContent = btn || '';
+  b.onclick = () => { $('#toast').classList.remove('on'); if (fn) fn(); };
+  $('#toast').classList.add('on'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('on'), btn ? 6000 : 2500);
+}
+
+/* ---------------- Start ---------------- */
+if (DEMO) seedDemo();
+renderYears(); setSync(DEMO ? 'demo' : 'idle'); route();
+if (!DEMO) {
+  refresh(true);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  window.addEventListener('online', () => flush());
+  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+}
+</script>
+</body>
+</html>
