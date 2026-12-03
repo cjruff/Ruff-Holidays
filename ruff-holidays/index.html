@@ -33,12 +33,12 @@
     box-shadow:0 2px 10px rgba(0,0,0,.18)}
   header.top .wrap{display:flex;align-items:center;gap:10px}
   .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;color:#fff}
-  .brand img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%;
+  .brand img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover;
     border:2px solid #fff;flex:none}
   .brand h1{margin:0;font-size:21px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
     font-family:Georgia,"Times New Roman",serif}
   .yearsel{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;
-    padding:6px 10px;font-weight:700}
+    padding:6px 8px;font-weight:700;width:82px;flex:none}
   .yearsel option{color:#000}
   .sync{font-size:12px;padding:3px 8px;min-width:26px;text-align:center;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap}
   .sync.warn{background:#FFD35A;color:#4A3600}
@@ -78,6 +78,18 @@
   .btn:disabled{opacity:.5}
   a.btn{text-decoration:none;display:inline-block}
 
+  .wrapbtn{display:block;width:100%;max-width:420px;margin:16px auto 0;position:relative;border:none;border-radius:18px;
+    padding:20px 16px;color:#fff;font-size:22px;font-weight:900;letter-spacing:.5px;text-shadow:0 2px 3px rgba(0,0,0,.35);
+    background:
+      linear-gradient(90deg,transparent calc(50% - 11px),#E9C46A calc(50% - 11px),#F6DE8D 50%,#E9C46A calc(50% + 11px),transparent calc(50% + 11px)),
+      linear-gradient(0deg,transparent calc(50% - 9px),#E9C46A calc(50% - 9px),#F6DE8D 50%,#E9C46A calc(50% + 9px),transparent calc(50% + 9px)),
+      repeating-linear-gradient(45deg,#C8102E 0 14px,#B00D27 14px 28px);
+    box-shadow:0 4px 0 #7E0A1C,0 8px 18px rgba(200,16,46,.35)}
+  .wrapbtn span{background:rgba(142,11,32,.88);padding:6px 14px;border-radius:999px;position:relative}
+  .wrapbtn .sub{display:inline-block;font-size:13px;font-weight:700;margin-top:10px;padding:3px 10px}
+  .wrapbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #7E0A1C}
+  .progress{margin-top:6px;color:var(--green-dk);font-size:14px;font-weight:700}
+
   /* Person page */
   .back{background:none;border:none;color:var(--green-dk);font-weight:800;font-size:16px;padding:4px 0;margin-bottom:6px}
   .phead{text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px 16px;margin-bottom:14px}
@@ -89,31 +101,35 @@
   .stat .k{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
   .ideasum{margin-top:6px;color:#7A6413;font-size:14px}
   .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-  .chips{display:flex;background:#EEE7DC;border-radius:999px;padding:3px}
-  .chip{border:none;background:transparent;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;color:var(--muted)}
+  .chips{display:flex;background:#EEE7DC;border-radius:999px;padding:3px;flex-wrap:wrap}
+  .chip{border:none;background:transparent;border-radius:999px;padding:7px 11px;font-weight:800;font-size:14px;color:var(--muted)}
   .chip.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .tools .sp{flex:1}
 
   .sheet{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .row{display:grid;grid-template-columns:50px 1fr 94px 38px;align-items:center;border-top:1px solid var(--line);min-height:48px}
+  .row{display:grid;grid-template-columns:42px minmax(0,1fr) 80px 42px 42px 32px;align-items:center;border-top:1px solid var(--line);min-height:48px}
   .row.hd{border-top:none;background:#F4EEE4;min-height:34px;font-size:12px;font-weight:800;color:var(--muted);
     text-transform:uppercase;letter-spacing:.8px}
   .row.hd > div{padding:0 8px}
-  .row.hd .c-idea,.row.hd .c-price{text-align:center}
+  .row.hd .c-idea,.row.hd .c-price,.row.hd .c-box{text-align:center;padding:0}
   .row.idea{background:var(--idea)}
   .row.idea .item{font-style:italic}
-  .row .c-idea{display:flex;justify-content:center;align-items:center;height:100%;border-right:1px solid var(--line)}
-  .row .c-idea label{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted);gap:1px}
+  .row .c-idea,.row .c-box{display:flex;justify-content:center;align-items:center;height:100%;border-right:1px solid var(--line)}
+  .row .c-box{border-right:none;border-left:1px solid var(--line)}
+  
+  .row.wrapped .item{color:var(--green-dk)}
+  .row .c-idea label,.row .c-box label{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted);gap:1px}
   .row input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);margin:0}
-  .row input.item,.row input.price{border:none;background:transparent;width:100%;height:48px;padding:0 10px;font-size:16px;outline:none}
+  .row .c-box input[type=checkbox]{accent-color:var(--green)}
+  .row input.item,.row input.price{border:none;background:transparent;width:100%;height:48px;padding:0 8px;font-size:16px;outline:none;min-width:0}
   .row input.price{text-align:right;border-left:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:700}
   .row input:focus{background:#EEF6F0;box-shadow:inset 0 0 0 2px var(--green)}
-  .row .del{border:none;background:none;font-size:18px;color:#B4A89A;height:48px;width:40px}
+  .row .del{border:none;background:none;font-size:16px;color:#B4A89A;height:48px;width:32px;padding:0}
   .row .del:hover{color:var(--red)}
   .row.new input.item::placeholder{color:#A0968A}
   .row.new{background:#FCFAF6}
   .row.foot{background:#F4EEE4;font-weight:800;min-height:42px}
-  .row.foot > div{padding:0 10px}
+  .row.foot > div{padding:0 8px}
   .row.foot .ftot{text-align:right;color:var(--red);font-variant-numeric:tabular-nums}
   .empty{padding:18px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
   .hint{font-size:13px;color:var(--muted);margin:8px 2px 0}
@@ -128,7 +144,7 @@
 
   /* PIN */
   .pin{max-width:360px;margin:30px auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-  .pin img{width:120px;height:120px;object-fit:contain}
+  .pin img{width:120px;height:120px;object-fit:cover;border-radius:50%}
   .pin input{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font-size:22px;text-align:center;letter-spacing:4px;margin:10px 0}
   .err{color:var(--red);font-weight:700;min-height:20px}
 
@@ -149,11 +165,11 @@
   .toast button:empty{display:none}
 
   footer{text-align:center;padding:16px 0 26px;color:var(--muted);font-size:13px}
-  footer img{width:84px;height:84px;border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%;border:3px solid var(--red);display:block;margin:0 auto 6px}
+  footer img{width:84px;height:84px;border-radius:50%;background:#fff;object-fit:cover;border:3px solid var(--red);display:block;margin:0 auto 6px}
   .demo-note{background:#FFF4D1;border:1px solid #EBD58A;color:#5A4500;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
 
   @media (min-width:620px){ .people{grid-template-columns:repeat(3,minmax(0,1fr))} }
-  @media (max-width:360px){ .row{grid-template-columns:44px 1fr 88px 34px} .pbtn .nm{font-size:19px} }
+  @media (max-width:360px){ .row{grid-template-columns:38px minmax(0,1fr) 70px 38px 38px 28px} .pbtn .nm{font-size:19px} }
 </style>
 </head>
 <body>
@@ -161,7 +177,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#/" aria-label="Home">
-      <img src="icons/santa-transparent.png" alt="">
+      <img src="icons/santa.png" alt="">
       <h1>Ruff Holiday's</h1>
     </a>
     <select class="yearsel" id="yearSel" aria-label="Christmas year"></select>
@@ -187,6 +203,7 @@
       <button class="btn ghost" id="editBtn">✏️ Edit people</button>
       <a class="btn ghost" id="sheetLink" target="_blank" rel="noopener" hidden>📄 Open spreadsheet</a>
     </div>
+    <button class="wrapbtn" id="wrapBtn"><span>🎀 Ready to Wrap</span><br><span class="sub" id="wrapSub">Printable checklist (PDF, 8½ × 11)</span></button>
   </section>
 
   <!-- PERSON -->
@@ -200,18 +217,20 @@
         <div class="stat"><div class="v money" id="pTotal">$0.00</div><div class="k">Total spent</div></div>
       </div>
       <div class="ideasum" id="pIdeas"></div>
+      <div class="progress" id="pProg"></div>
     </div>
     <div class="tools">
       <div class="chips" role="tablist">
         <button class="chip on" data-f="all">All</button>
         <button class="chip" data-f="bought">Bought</button>
         <button class="chip" data-f="ideas">💡 Ideas</button>
+        <button class="chip" data-f="towrap">🎀 To wrap</button>
       </div>
       <div class="sp"></div>
       <button class="mini" id="shareBtn">Share list</button>
     </div>
     <div class="sheet" id="sheet"></div>
-    <p class="hint">Check <b>Idea</b> for things you're thinking about but haven't bought. Ideas don't count toward the gift count or total. Uncheck it once it's bought.</p>
+    <p class="hint">Check <b>Idea</b> for things you're thinking about but haven't bought. Ideas don't count toward the gift count or total. Uncheck it once it's bought. <b>Rcvd</b> = it's arrived. <b>Wrap</b> = wrapped and ready.</p>
   </section>
 
   <!-- DELETE CONFIRM -->
@@ -234,7 +253,7 @@
   <!-- PIN -->
   <section class="view" id="vPin">
     <div class="pin">
-      <img src="icons/santa-transparent.png" alt="">
+      <img src="icons/santa.png" alt="">
       <h2 style="margin:6px 0 0">Ho ho… who goes there?</h2>
       <p style="color:var(--muted);margin:6px 0 0">Enter the family PIN to see the lists.</p>
       <input id="pinIn" type="password" inputmode="numeric" autocomplete="off">
@@ -244,7 +263,7 @@
   </section>
 
   <footer>
-    <img src="icons/santa-transparent.png" alt="">
+    <img src="icons/santa.png" alt="">
     Code: © Corey J Ruff
   </footer>
 </main>
@@ -262,6 +281,7 @@
 
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn"></button></div>
 
+<script src="config.js"></script>
 <script>
 /* ===================================================================
    Ruff Holiday's — Christmas gift tracker
@@ -269,9 +289,9 @@
    Code: © Corey J Ruff
    =================================================================== */
 
-// Paste your Apps Script /exec link here (keep the quotes).
-// Left as-is, the app runs in demo mode and saves on this device only.
-const API_URL = 'https://script.google.com/macros/s/AKfycbwdddBuQmMumzsF_GLsfWxWSMZ1tyv9MxvA5Zp62c6l7gwduz1pAYmydsHZQA5u-Fsu/exec';
+// The Apps Script /exec link lives in config.js, so updates to this file never overwrite it.
+// Without it, the app runs in demo mode and saves on this device only.
+const API_URL = ((window.RUFF_CONFIG || {}).API_URL || '').trim();
 
 const DEMO = !/^https?:\/\//.test(API_URL);
 const DEFAULT_PEOPLE = ['Alex', 'Jack', 'Mom M', 'Mom R', 'Dad M', 'Dad R'];
@@ -310,6 +330,8 @@ function statsFor(list) {
   const bought = list.filter(g => !g.idea);
   const ideas = list.filter(g => g.idea);
   return {
+    received: bought.filter(g => g.received).length,
+    wrapped: bought.filter(g => g.wrapped).length,
     count: bought.length,
     total: bought.reduce((s, g) => s + (Number(g.price) || 0), 0),
     ideaCount: ideas.length,
@@ -427,24 +449,40 @@ function render() {
 function renderYears() {
   const ys = new Set(data.gifts.map(g => Number(g.year)).filter(Boolean));
   const now = new Date().getFullYear();
+  // This year and next always show. Later years appear as the calendar rolls over,
+  // once a gift is entered for them, or when added with "Add a year".
   ys.add(now); ys.add(now + 1); ys.add(Number(year));
+  LS.get('years', []).forEach(y => ys.add(Number(y)));
   const sel = $('#yearSel');
-  sel.innerHTML = Array.from(ys).sort((a, b) => b - a).map(y => `<option value="${y}" ${y == year ? 'selected' : ''}>${y}</option>`).join('');
+  sel.innerHTML = Array.from(ys).sort((a, b) => b - a).map(y => `<option value="${y}" ${y == year ? 'selected' : ''}>${y}</option>`).join('')
+    + `<option value="add">＋ Add a year…</option>`;
 }
-$('#yearSel').addEventListener('change', e => { year = Number(e.target.value); LS.set('year', year); render(); });
+$('#yearSel').addEventListener('change', async e => {
+  if (e.target.value === 'add') {
+    e.target.value = year;
+    const v = await ask('Add a Christmas year', String(Math.max(new Date().getFullYear() + 2, ...LS.get('years', []).map(y => Number(y) + 1))), 'Add');
+    const y = parseInt(v, 10);
+    if (!y) return;
+    if (y < 2000 || y > 2200) { toast('Pick a year between 2000 and 2200'); return; }
+    const extra = LS.get('years', []); if (!extra.includes(y)) extra.push(y); LS.set('years', extra);
+    year = y;
+  } else year = Number(e.target.value);
+  LS.set('year', year); render();
+});
 
 /* ---------------- Home ---------------- */
 function renderHome() {
   $('#demoNote').hidden = !DEMO;
   const people = sortedPeople();
-  let grand = 0, cnt = 0, ideas = 0;
+  let grand = 0, cnt = 0, ideas = 0, wrapped = 0;
   const tiles = people.map((p, i) => {
     const s = statsFor(giftsFor(p.id));
-    grand += s.total; cnt += s.count; ideas += s.ideaCount;
+    grand += s.total; cnt += s.count; ideas += s.ideaCount; wrapped += s.wrapped;
     return `<div class="pbtn" data-id="${esc(p.id)}" role="button" tabindex="0">
       <div class="nm">${esc(p.name)}</div>
       <div class="tt">${money(s.total)}</div>
       <div class="ct">${s.count} gift${s.count === 1 ? '' : 's'}${s.ideaCount ? ' · ' + s.ideaCount + ' idea' + (s.ideaCount === 1 ? '' : 's') : ''}</div>
+      ${s.count ? `<div class="ct">🎀 ${s.wrapped}/${s.count} wrapped</div>` : ''}
       <div class="pedit">
         <button class="mini" data-act="rename">Rename</button>
         <button class="mini danger" data-act="delete">Delete</button>
@@ -461,6 +499,7 @@ function renderHome() {
   $('#grandLbl').textContent = 'Christmas ' + year + ' total';
   $('#grandAmt').textContent = money(grand);
   $('#grandSub').textContent = `${cnt} gift${cnt === 1 ? '' : 's'} bought for ${people.length} ${people.length === 1 ? 'person' : 'people'}` + (ideas ? ` · ${ideas} idea${ideas === 1 ? '' : 's'} on the list` : '');
+  $('#wrapSub').textContent = cnt ? `${wrapped} of ${cnt} wrapped · printable PDF` : 'Printable checklist (PDF, 8½ × 11)';
   const sl = $('#sheetLink'); sl.hidden = !data.sheetUrl; if (data.sheetUrl) sl.href = data.sheetUrl;
 }
 
@@ -549,12 +588,13 @@ function updateStatsOnly() {
   $('#pCount').textContent = s.count;
   $('#pTotal').textContent = money(s.total);
   $('#pIdeas').textContent = s.ideaCount ? `💡 ${s.ideaCount} idea${s.ideaCount === 1 ? '' : 's'} not yet bought${s.ideaTotal ? ' (' + money(s.ideaTotal) + ' if bought)' : ''}` : '';
+  $('#pProg').textContent = s.count ? `📦 ${s.received} of ${s.count} received · 🎀 ${s.wrapped} of ${s.count} wrapped` : '';
   const ft = $('#footTotal');
   if (ft) {
     const shown = visibleGifts();
     const sum = shown.reduce((t, g) => t + (Number(g.price) || 0), 0);
     ft.textContent = money(sum);
-    $('#footLbl').textContent = filter === 'ideas' ? `${shown.length} idea${shown.length === 1 ? '' : 's'} (not counted)` : filter === 'bought' ? `${shown.length} bought` : `${s.count} bought`;
+    $('#footLbl').textContent = filter === 'towrap' ? `${shown.length} to wrap` : filter === 'ideas' ? `${shown.length} idea${shown.length === 1 ? '' : 's'} (not counted)` : filter === 'bought' ? `${shown.length} bought` : `${s.count} bought`;
     if (filter === 'all') ft.textContent = money(s.total);
   }
 }
@@ -562,21 +602,28 @@ function visibleGifts() {
   const list = giftsFor(currentPerson);
   if (filter === 'ideas') return list.filter(g => g.idea);
   if (filter === 'bought') return list.filter(g => !g.idea);
+  if (filter === 'towrap') return list.filter(g => !g.idea && !g.wrapped);
   return list;
 }
 function rowHtml(g) {
-  return `<div class="row${g.idea ? ' idea' : ''}" data-id="${esc(g.id)}">
+  return `<div class="row${g.idea ? ' idea' : ''}${g.wrapped ? ' wrapped' : ''}" data-id="${esc(g.id)}">
     <div class="c-idea"><label><input type="checkbox" class="ideaBox" ${g.idea ? 'checked' : ''} aria-label="Idea">idea</label></div>
     <input class="item" value="${esc(g.item)}" placeholder="Gift" enterkeyhint="next">
     <input class="price" value="${esc(priceText(g.price))}" inputmode="decimal" placeholder="0.00" enterkeyhint="next">
+    ${boxesHtml(g)}
     <button class="del" aria-label="Delete row">✕</button>
   </div>`;
+}
+function boxesHtml(g) {
+  return `<div class="c-box"><label><input type="checkbox" class="recBox" ${g.received ? 'checked' : ''} aria-label="Received">rcvd</label></div>
+    <div class="c-box"><label><input type="checkbox" class="wrapBox" ${g.wrapped ? 'checked' : ''} aria-label="Wrapped">wrap</label></div>`;
 }
 function newRowHtml() {
   return `<div class="row new">
     <div class="c-idea"><label><input type="checkbox" class="ideaBox" ${filter === 'ideas' ? 'checked' : ''} aria-label="Idea">idea</label></div>
     <input class="item" placeholder="＋ Add a gift or idea…" enterkeyhint="next">
     <input class="price" inputmode="decimal" placeholder="0.00" enterkeyhint="done">
+    ${boxesHtml({})}
     <span></span>
   </div>`;
 }
@@ -584,11 +631,11 @@ function renderPerson() {
   const p = data.people.find(x => x.id === currentPerson); if (!p) return;
   $$('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === filter));
   const shown = visibleGifts();
-  let html = `<div class="row hd"><div class="c-idea">Idea</div><div>Item</div><div class="c-price">Price</div><div></div></div>`;
+  let html = `<div class="row hd"><div class="c-idea">Idea</div><div>Item</div><div class="c-price">Price</div><div class="c-box">Rcvd</div><div class="c-box">Wrap</div><div></div></div>`;
   html += shown.map(rowHtml).join('');
-  if (!shown.length && filter !== 'all') html += `<div class="empty">${filter === 'ideas' ? 'No ideas yet.' : 'Nothing bought yet.'}</div>`;
+  if (!shown.length && filter !== 'all') html += `<div class="empty">${filter === 'ideas' ? 'No ideas yet.' : filter === 'towrap' ? 'Everything bought is wrapped! 🎉' : 'Nothing bought yet.'}</div>`;
   html += newRowHtml();
-  html += `<div class="row foot"><div></div><div id="footLbl"></div><div class="ftot" id="footTotal"></div><div></div></div>`;
+  html += `<div class="row foot"><div></div><div id="footLbl"></div><div class="ftot" id="footTotal"></div><div></div><div></div><div></div></div>`;
   $('#sheet').innerHTML = html;
   updateStatsOnly();
 }
@@ -601,10 +648,11 @@ function commitNewRow(row) {
   const priceRaw = row.querySelector('.price').value.trim();
   if (!item && !priceRaw) return null;
   const g = { id: uid('g'), personId: currentPerson, year: Number(year), item, price: parsePrice(priceRaw),
-    idea: row.querySelector('.ideaBox').checked, created: Date.now() };
+    idea: row.querySelector('.ideaBox').checked, received: row.querySelector('.recBox').checked,
+    wrapped: row.querySelector('.wrapBox').checked, created: Date.now() };
   data.gifts.push(g);
   row.classList.remove('new'); row.dataset.id = g.id;
-  row.classList.toggle('idea', g.idea);
+  row.classList.toggle('idea', g.idea); row.classList.toggle('wrapped', g.wrapped);
   row.querySelector('.item').placeholder = 'Gift';
   row.lastElementChild.outerHTML = `<button class="del" aria-label="Delete row">✕</button>`;
   row.insertAdjacentHTML('afterend', newRowHtml());
@@ -618,9 +666,10 @@ function updateFromRow(row) {
   const item = row.querySelector('.item').value.trim();
   const price = parsePrice(row.querySelector('.price').value);
   const idea = row.querySelector('.ideaBox').checked;
-  if (g.item === item && Number(g.price) === price && !!g.idea === idea) return;
-  g.item = item; g.price = price; g.idea = idea;
-  row.classList.toggle('idea', idea);
+  const received = row.querySelector('.recBox').checked, wrapped = row.querySelector('.wrapBox').checked;
+  if (g.item === item && Number(g.price) === price && !!g.idea === idea && !!g.received === received && !!g.wrapped === wrapped) return;
+  g.item = item; g.price = price; g.idea = idea; g.received = received; g.wrapped = wrapped;
+  row.classList.toggle('idea', idea); row.classList.toggle('wrapped', wrapped);
   saveLocal();
   enqueue({ action: 'saveGift', gift: g });
   updateStatsOnly();
@@ -629,14 +678,20 @@ function updateFromRow(row) {
 const sheet = $('#sheet');
 sheet.addEventListener('change', e => {
   const row = e.target.closest('.row'); if (!row || row.classList.contains('hd')) return;
+  // Keep the boxes sensible: an idea isn't received or wrapped yet, wrapped means received, received means bought.
+  const t = e.target.classList;
+  if (t.contains('ideaBox') && e.target.checked) { row.querySelector('.recBox').checked = false; row.querySelector('.wrapBox').checked = false; }
+  if (t.contains('wrapBox') && e.target.checked) row.querySelector('.recBox').checked = true;
+  if (t.contains('recBox') && !e.target.checked) row.querySelector('.wrapBox').checked = false;
+  if ((t.contains('wrapBox') || t.contains('recBox')) && e.target.checked) row.querySelector('.ideaBox').checked = false;
   if (e.target.classList.contains('price') && e.target.value.trim()) e.target.value = priceText(parsePrice(e.target.value)) || '0.00';
   if (row.classList.contains('new')) {
-    if (e.target.classList.contains('ideaBox')) return; // wait for the item
+    if (e.target.type === 'checkbox') return; // wait for the item
     commitNewRow(row);
   } else {
     updateFromRow(row);
     // If the filter hides this row now (e.g. idea unchecked while viewing Ideas), let it fade out.
-    if (e.target.classList.contains('ideaBox') && filter !== 'all') setTimeout(renderPerson, 600);
+    if (e.target.type === 'checkbox' && filter !== 'all') setTimeout(renderPerson, 600);
   }
 });
 sheet.addEventListener('keydown', e => {
@@ -668,7 +723,7 @@ sheet.addEventListener('click', e => {
 $('#shareBtn').addEventListener('click', async () => {
   const p = data.people.find(x => x.id === currentPerson); if (!p) return;
   const list = giftsFor(p.id); const s = statsFor(list);
-  const line = g => `• ${g.item || '(no name)'}${g.price ? ' — ' + money(g.price) : ''}`;
+  const line = g => `• ${g.item || '(no name)'}${g.price ? ' — ' + money(g.price) : ''}${g.wrapped ? ' (wrapped)' : g.received ? ' (received)' : ''}`;
   let txt = `${p.name} — Christmas ${year}\nBought: ${s.count} gift${s.count === 1 ? '' : 's'}, ${money(s.total)}\n`;
   const b = list.filter(g => !g.idea), i = list.filter(g => g.idea);
   if (b.length) txt += '\n' + b.map(line).join('\n') + '\n';
@@ -708,6 +763,238 @@ function toast(msg, btn, fn) {
   $('#toast').classList.add('on'); clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('#toast').classList.remove('on'), btn ? 6000 : 2500);
 }
+
+/* ---------------- Ready to Wrap: printable PDF (8½ × 11) ----------------
+   A small, self-contained PDF writer: no outside libraries, works offline. */
+const PDF_W = {"r":[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,556,556,222,556,333,1000,556,556,333,1000,667,333,1000,556,611,556,556,222,222,333,333,350,556,1000,333,1000,500,333,944,556,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],"b":[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,556,611,278,556,500,1000,556,556,333,1000,667,333,1000,611,611,611,611,278,278,500,500,350,556,1000,333,1000,556,333,944,611,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]};
+const CP1252 = {0x20AC:128,0x201A:130,0x0192:131,0x201E:132,0x2026:133,0x2020:134,0x2021:135,0x02C6:136,0x2030:137,0x0160:138,
+  0x2039:139,0x0152:140,0x017D:142,0x2018:145,0x2019:146,0x201C:147,0x201D:148,0x2022:149,0x2013:150,0x2014:151,0x02DC:152,
+  0x2122:153,0x0161:154,0x203A:155,0x0153:156,0x017E:158,0x0178:159};
+function pdfStr(s) { // to WinAnsi; drops emoji and anything the built-in fonts can't show
+  let o = '';
+  for (const ch of String(s == null ? '' : s)) {
+    const c = ch.codePointAt(0);
+    if ((c >= 32 && c < 127) || (c >= 160 && c < 256)) o += String.fromCharCode(c);
+    else if (CP1252[c]) o += String.fromCharCode(CP1252[c]);
+  }
+  return o.replace(/\s+/g, ' ').trim();
+}
+function pdfWidth(s, size, bold) {
+  const w = PDF_W[bold ? 'b' : 'r']; let t = 0;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); t += c >= 32 && c < 256 ? w[c - 32] : 556; }
+  return t * size / 1000;
+}
+function pdfFit(s, size, bold, max) {
+  if (pdfWidth(s, size, bold) <= max) return s;
+  while (s.length && pdfWidth(s + '\x85', size, bold) > max) s = s.slice(0, -1);
+  return s.trimEnd() + '\x85';
+}
+
+class PdfDoc {
+  constructor() { this.pages = []; this.W = 612; this.H = 792; }
+  page() { this.cur = []; this.pages.push(this.cur); return this; }
+  op(s) { this.cur.push(s); }
+  color(c, stroke) { const [r, g, b] = c.map(v => (v / 255).toFixed(3)); this.op(`${r} ${g} ${b} ${stroke ? 'RG' : 'rg'}`); }
+  rect(x, y, w, h, fill, stroke, lw) {
+    if (fill) { this.color(fill); this.op(`${x} ${y} ${w} ${h} re f`); }
+    if (stroke) { this.color(stroke, true); this.op(`${lw || 0.75} w ${x} ${y} ${w} ${h} re S`); }
+  }
+  line(x1, y1, x2, y2, c, lw) { this.color(c || [200, 190, 175], true); this.op(`${lw || 0.5} w ${x1} ${y1} m ${x2} ${y2} l S`); }
+  text(x, y, raw, size, opts = {}) {
+    let s = pdfStr(raw); if (opts.max) s = pdfFit(s, size, opts.bold, opts.max);
+    const w = pdfWidth(s, size, opts.bold);
+    if (opts.align === 'right') x -= w; else if (opts.align === 'center') x -= w / 2;
+    this.color(opts.color || [35, 32, 28]);
+    this.op(`BT /${opts.bold ? 'F2' : 'F1'} ${size} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${s.replace(/[\\()]/g, '\\$&')}) Tj ET`);
+  }
+  box(cx, cy, checked, tint) { // centered checkbox, ready to tick by hand
+    const s = 11, x = cx - s / 2, y = cy - s / 2;
+    this.rect(x, y, s, s, [255, 255, 255], tint || [110, 100, 90], 0.9);
+    if (checked) { this.color([31, 107, 58], true); this.op(`1.8 w 1 J 1 j ${x + 2.2} ${y + 5.8} m ${x + 4.6} ${y + 2.6} l ${x + 9.4} ${y + 9.2} l S 0 J 0 j`); }
+  }
+  image(x, y, w, h) { if (this.img) this.op(`q ${w} 0 0 ${h} ${x} ${y} cm /Im1 Do Q`); }
+  bytes() {
+    const parts = [], offs = []; let len = 0;
+    const push = p => { const b = typeof p === 'string' ? Uint8Array.from(p, c => c.charCodeAt(0) & 255) : p; parts.push(b); len += b.length; };
+    const obj = (n, body, stream) => {
+      offs[n] = len; push(`${n} 0 obj\n${body}`);
+      if (stream) { push('\nstream\n'); push(stream); push('\nendstream'); }
+      push('\nendobj\n');
+    };
+    const n0 = this.img ? 6 : 5, kids = this.pages.map((_, i) => `${n0 + i * 2} 0 R`).join(' ');
+    push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, `<< /Type /Pages /Kids [${kids}] /Count ${this.pages.length} >>`);
+    obj(3, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    obj(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    if (this.img) obj(5, `<< /Type /XObject /Subtype /Image /Width ${this.img.w} /Height ${this.img.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${this.img.data.length} >>`, this.img.data);
+    const res = `<< /Font << /F1 3 0 R /F2 4 0 R >>${this.img ? ' /XObject << /Im1 5 0 R >>' : ''} >>`;
+    this.pages.forEach((ops, i) => {
+      const n = n0 + i * 2, content = ops.join('\n');
+      obj(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources ${res} /Contents ${n + 1} 0 R >>`);
+      obj(n + 1, `<< /Length ${content.length} >>`, content);
+    });
+    const count = n0 + this.pages.length * 2, xref = len;
+    let x = `xref\n0 ${count}\n0000000000 65535 f \n`;
+    for (let i = 1; i < count; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+    push(x + `trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+    const out = new Uint8Array(len); let o = 0; parts.forEach(b => { out.set(b, o); o += b.length; });
+    return out;
+  }
+}
+
+// Santa for the cover, flattened onto white as a JPEG (loaded once, ahead of time).
+let santaJpeg = null;
+(function loadSanta() {
+  const im = new Image();
+  im.onload = () => {
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 300;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 300, 300); x.drawImage(im, 0, 0, 300, 300);
+      const b64 = c.toDataURL('image/jpeg', 0.88).split(',')[1];
+      santaJpeg = { w: 300, h: 300, data: Uint8Array.from(atob(b64), ch => ch.charCodeAt(0)) };
+    } catch (e) { /* cover prints without the picture */ }
+  };
+  im.src = 'icons/santa.png';
+})();
+
+const RED = [200, 16, 46], GREEN = [31, 107, 58], DKGREEN = [19, 70, 38], MUTED = [111, 103, 94], BAND = [244, 238, 228], IDEA = [255, 246, 214];
+const pdfMoney = n => money(n).replace(/ /g, ' ');
+
+function buildWrapPdf() {
+  const d = new PdfDoc(); d.img = santaJpeg;
+  const L = 48, Rt = 564, people = sortedPeople();
+  const printed = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+  /* ---- Page 1: summary ---- */
+  d.page();
+  d.rect(0, 682, 612, 110, RED);
+  d.rect(0, 676, 612, 6, [233, 196, 106]);
+  if (d.img) { d.rect(L - 3, 693, 92, 92, [255, 255, 255]); d.image(L, 696, 86, 86); }
+  const tx = d.img ? L + 104 : L;
+  d.text(tx, 745, "Ruff Holiday's", 30, { bold: true, color: [255, 255, 255] });
+  d.text(tx, 718, `Christmas ${year}  -  Ready to Wrap`, 15, { color: [255, 236, 200] });
+  d.text(tx, 699, 'Printed ' + printed, 10, { color: [255, 220, 220] });
+
+  let G = { count: 0, total: 0, received: 0, wrapped: 0, ideaCount: 0 };
+  const rows = people.map(p => { const s = statsFor(giftsFor(p.id)); Object.keys(G).forEach(k => G[k] += s[k]); return [p, s]; });
+  d.text(306, 630, 'CHRISTMAS ' + year + ' TOTAL', 11, { bold: true, color: MUTED, align: 'center' });
+  d.text(306, 588, pdfMoney(G.total), 40, { bold: true, color: RED, align: 'center' });
+  d.text(306, 566, `${G.count} gifts bought  |  ${G.received} received  |  ${G.wrapped} wrapped  |  ${G.count - G.wrapped} still to wrap`, 11, { color: MUTED, align: 'center' });
+
+  const cols = [[L + 8, 'Person', 'left'], [300, 'Gifts', 'center'], [358, 'Received', 'center'], [420, 'Wrapped', 'center'], [474, 'Ideas', 'center'], [Rt - 8, 'Total', 'right']];
+  let y = 520;
+  d.rect(L, y - 8, Rt - L, 24, DKGREEN);
+  cols.forEach(([x, t, a]) => d.text(x, y, t, 10, { bold: true, color: [255, 255, 255], align: a }));
+  y -= 26;
+  rows.forEach(([p, s], i) => {
+    if (i % 2) d.rect(L, y - 8, Rt - L, 24, [250, 247, 242]);
+    d.text(L + 8, y, p.name, 12, { bold: true, color: DKGREEN, max: 220 });
+    d.text(300, y, String(s.count), 11, { align: 'center' });
+    d.text(358, y, `${s.received}/${s.count}`, 11, { align: 'center' });
+    d.text(420, y, `${s.wrapped}/${s.count}`, 11, { align: 'center', bold: s.count > 0 && s.wrapped === s.count, color: s.count > 0 && s.wrapped === s.count ? GREEN : undefined });
+    d.text(474, y, String(s.ideaCount), 11, { align: 'center', color: MUTED });
+    d.text(Rt - 8, y, pdfMoney(s.total), 12, { bold: true, color: RED, align: 'right' });
+    d.line(L, y - 8, Rt, y - 8);
+    y -= 24;
+  });
+  d.rect(L, y - 8, Rt - L, 24, BAND);
+  d.text(L + 8, y, 'Everyone', 12, { bold: true });
+  d.text(300, y, String(G.count), 11, { bold: true, align: 'center' });
+  d.text(358, y, `${G.received}/${G.count}`, 11, { bold: true, align: 'center' });
+  d.text(420, y, `${G.wrapped}/${G.count}`, 11, { bold: true, align: 'center' });
+  d.text(474, y, String(G.ideaCount), 11, { bold: true, align: 'center' });
+  d.text(Rt - 8, y, pdfMoney(G.total), 12, { bold: true, color: RED, align: 'right' });
+  y -= 40;
+  d.text(L, Math.min(y, 120), 'Each person has their own page after this one. Tick the boxes by hand as you go.', 10, { color: MUTED });
+
+  /* ---- One page (or more) per person ---- */
+  const C = { item: L + 8, price: 400, idea: 438, rec: 486, wrap: 538 };
+  const tableHead = yy => {
+    d.rect(L, yy - 8, Rt - L, 22, DKGREEN);
+    d.text(C.item, yy, 'Item', 10, { bold: true, color: [255, 255, 255] });
+    d.text(C.price, yy, 'Price', 10, { bold: true, color: [255, 255, 255], align: 'right' });
+    [['Idea', C.idea], ['Received', C.rec], ['Wrapped', C.wrap]].forEach(([t, x]) => d.text(x, yy, t, 10, { bold: true, color: [255, 255, 255], align: 'center' }));
+    return yy - 24;
+  };
+  const personTop = (p, s, cont) => {
+    d.page();
+    d.rect(0, 712, 612, 80, RED);
+    d.rect(0, 706, 612, 6, [233, 196, 106]);
+    d.text(L, 744, p.name + (cont ? '  (continued)' : ''), 28, { bold: true, color: [255, 255, 255], max: 380 });
+    d.text(Rt, 752, 'Christmas ' + year, 12, { bold: true, color: [255, 236, 200], align: 'right' });
+    d.text(Rt, 732, pdfMoney(s.total), 20, { bold: true, color: [255, 255, 255], align: 'right' });
+    let yy = 680;
+    if (!cont) {
+      d.text(L, yy, `${s.count} gift${s.count === 1 ? '' : 's'} bought   |   ${s.received} of ${s.count} received   |   ${s.wrapped} of ${s.count} wrapped` + (s.ideaCount ? `   |   ${s.ideaCount} idea${s.ideaCount === 1 ? '' : 's'}` : ''), 11, { color: MUTED });
+      yy -= 28;
+    }
+    return tableHead(yy);
+  };
+
+  rows.forEach(([p, s]) => {
+    const list = giftsFor(p.id), bought = list.filter(g => !g.idea), ideas = list.filter(g => g.idea);
+    let y = personTop(p, s, false);
+    const need = h => { if (y - h < 60) y = personTop(p, s, true); };
+    const giftRow = (g, i) => {
+      need(24);
+      if (g.idea) d.rect(L, y - 8, Rt - L, 24, IDEA); else if (i % 2) d.rect(L, y - 8, Rt - L, 24, [250, 247, 242]);
+      d.text(C.item, y, g.item || '(no name)', 11, { max: C.price - C.item - 60, color: g.idea ? [110, 90, 20] : undefined });
+      d.text(C.price, y, g.price ? pdfMoney(g.price) : '', 11, { align: 'right', bold: !g.idea });
+      d.box(C.idea, y + 3.5, g.idea, [190, 160, 70]);
+      d.box(C.rec, y + 3.5, g.received);
+      d.box(C.wrap, y + 3.5, g.wrapped);
+      d.line(L, y - 8, Rt, y - 8);
+      y -= 24;
+    };
+    if (!list.length) { d.text(C.item, y, 'Nothing entered yet.', 11, { color: MUTED }); return; }
+    bought.forEach(giftRow);
+    if (bought.length) {
+      need(26);
+      d.rect(L, y - 8, Rt - L, 24, BAND);
+      d.text(C.item, y, `Total for ${bought.length} gift${bought.length === 1 ? '' : 's'}`, 11, { bold: true });
+      d.text(C.price, y, pdfMoney(s.total), 12, { bold: true, color: RED, align: 'right' });
+      y -= 38;
+    }
+    if (ideas.length) {
+      need(60);
+      d.text(L, y, 'Ideas (not bought yet - not counted in the total)', 12, { bold: true, color: [122, 100, 19] });
+      y -= 22;
+      ideas.forEach(giftRow);
+    }
+  });
+
+  // Footers with page numbers
+  d.pages.forEach((ops, i) => {
+    d.cur = ops;
+    d.line(L, 44, Rt, 44, [220, 210, 195]);
+    d.text(L, 30, `Ruff Holiday's  -  Christmas ${year}`, 9, { color: MUTED });
+    d.text(306, 30, 'Code: © Corey J Ruff', 9, { color: MUTED, align: 'center' });
+    d.text(Rt, 30, `Page ${i + 1} of ${d.pages.length}`, 9, { color: MUTED, align: 'right' });
+  });
+  return d.bytes();
+}
+
+async function readyToWrap() {
+  const name = `Ruff Holidays ${year} Ready to Wrap.pdf`;
+  let bytes;
+  try { bytes = buildWrapPdf(); } catch (e) { toast("Couldn't build the PDF"); console.error(e); return; }
+  const blob = new Blob([bytes], { type: 'application/pdf' });
+  const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  if (mobile && navigator.canShare) {
+    const file = new File([blob], name, { type: 'application/pdf' });
+    if (navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: name }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+  }
+  const url = URL.createObjectURL(blob);
+  // Desktop: open it in a new tab, ready to print. If that's blocked (or on a phone without sharing), download it.
+  const win = mobile ? null : window.open(url, '_blank');
+  if (!win) { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+$('#wrapBtn').addEventListener('click', readyToWrap);
 
 /* ---------------- Start ---------------- */
 if (DEMO) seedDemo();
