@@ -20,7 +20,7 @@
 
 const CONFIG = {
   // Your GitHub Pages address. Opening the /exec link in a browser forwards here.
-  SITE_URL: 'https://cjruff.github.io/ruff-holidays/',
+  SITE_URL: 'https://cjruff.github.io/Ruff-Holidays/',
   DEFAULT_PEOPLE: ['Alex', 'Jack', 'Mom M', 'Mom R', 'Dad M', 'Dad R']
 };
 
